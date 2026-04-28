@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="weather-card">
+        <div class="weather-card__top">
+          <div>
+            <p class="eyebrow">Today's Weather</p>
+            <h1 class="city-name">Tashkent</h1>
+            <p class="date-text">Tuesday, 28 April</p>
+          </div>
+
+          <form id="search-form" class="search-form">
+            <input
+              type="text"
+              class="search-input"
+              id="search-input"
+              placeholder="Search city"
+              aria-label="Search city"
+            />
+            <button type="submit" class="search-button">Search</button>
+          </form>
+        </div>
+
+        <p class="error-message" aria-live="polite">
+          City not found. Please try again.
+        </p>
+
+        <div class="weather-card__body">
+          <div class="weather-main">
+            <div class="weather-icon" aria-hidden="true">
+              <img src="icons/09n.png" alt="weather icon" id="weatherIcon" />
+            </div>
+
+            <div>
+              <p class="temperature">26&deg;C</p>
+              <p class="condition">Partly Cloudy</p>
+            </div>
+          </div>
+
+          <div class="weather-extra">
+            <article class="info-box">
+              <p class="info-label">Humidity</p>
+              <p id="humidity" class="info-value">64%</p>
+            </article>
+            <article class="info-box">
+              <p class="info-label">Wind</p>
+              <p id="wind" class="info-value">12 m/s</p>
+            </article>
+            <article class="info-box">
+              <p class="info-label">Feels Like</p>
+              <p id="feels" class="info-value">28&deg;C</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

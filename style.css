@@ -1,0 +1,231 @@
+:root {
+  --bg-start: #dbeafe;
+  --bg-end: #f8fbff;
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: rgba(255, 255, 255, 0.8);
+  --text-main: #0f172a;
+  --text-soft: #64748b;
+  --accent: #0ea5e9;
+  --accent-dark: #0284c7;
+  --shadow: 0 20px 50px rgba(14, 116, 144, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: linear-gradient(145deg, var(--bg-start), var(--bg-end));
+  color: var(--text-main);
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.weather-card {
+  width: min(100%, 920px);
+  padding: 32px;
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+}
+
+.weather-card__top,
+.weather-card__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.weather-card__body {
+  margin: 36px 0 28px;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-soft);
+  margin-bottom: 10px;
+}
+
+.city-name {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  margin-bottom: 8px;
+}
+
+.date-text,
+.condition,
+.info-label {
+  color: var(--text-soft);
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  min-width: 240px;
+  padding: 14px 18px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.12);
+}
+
+.search-button {
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.error-message {
+  display: none;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  color: #b91c1c;
+  font-size: 0.95rem;
+}
+
+.error-message.show {
+  display: block;
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.weather-icon {
+  position: relative;
+  width: 110px;
+  height: 110px;
+}
+
+.sun {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 0 12px rgba(251, 191, 36, 0.18);
+}
+
+.cloud {
+  position: absolute;
+  right: 8px;
+  bottom: 22px;
+  width: 62px;
+  height: 34px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: -18px -10px 0 4px #ffffff, -2px -14px 0 2px #ffffff;
+}
+
+.temperature {
+  font-size: clamp(3rem, 6vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.condition {
+  margin-top: 8px;
+  font-size: 1.1rem;
+}
+
+.weather-extra {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 16px;
+  width: min(100%, 380px);
+}
+
+.info-box {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.info-value {
+  margin-top: 8px;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .weather-card {
+    padding: 24px;
+  }
+
+  .weather-card__top,
+  .weather-card__body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-form,
+  .search-input {
+    width: 100%;
+  }
+
+  .search-button {
+    width: 100%;
+  }
+
+  .weather-extra {
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 16px;
+  }
+
+  .weather-card {
+    border-radius: 22px;
+    padding: 20px;
+  }
+
+  .weather-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .weather-extra {
+    grid-template-columns: 1fr;
+  }
+}
